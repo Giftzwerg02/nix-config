@@ -64,6 +64,12 @@
     extraGroups = [ "networkmanager" "wheel" ];
     packages = [];
   };
+
+  users.users.benjamin = {
+    isNormalUser = true;
+    description = "Benjamin Komar";
+    extraGroups = ["networkmanager" "wheel"];
+  };
   users.defaultUserShell = pkgs.nushell;
 
   # Install firefox.
