@@ -11,8 +11,6 @@
     };
   };
 
-  system.rebuild.enableNg = false;
-
   # Bootloader.
   boot.loader.grub.enable = true;
   boot.loader.grub.device = "/dev/sda";
