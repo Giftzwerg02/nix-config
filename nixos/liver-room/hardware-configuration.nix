@@ -8,14 +8,27 @@
     [ (modulesPath + "/installer/scan/not-detected.nix")
     ];
 
-  boot.initrd.availableKernelModules = [ "ehci_pci" "ahci" "usb_storage" "sd_mod" "sr_mod" ];
+  boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "nvme" "sd_mod" "sr_mod" "sdhci_pci" ];
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/disk/by-uuid/7e584291-161b-4ec3-8dee-026be0156999";
+    { device = "/dev/disk/by-uuid/f834f7b1-bb8a-4642-9580-e71ee44fa011";
       fsType = "ext4";
+    };
+
+  boot.initrd.luks.devices."luks-2776cd75-62fb-414a-b2c9-01e1940d6c8c".device = "/dev/disk/by-uuid/2776cd75-62fb-414a-b2c9-01e1940d6c8c";
+
+  fileSystems."/boot" =
+    { device = "/dev/disk/by-uuid/1AEC-9878";
+      fsType = "vfat";
+      options = [ "fmask=0022" "dmask=0022" ];
+    };
+
+  fileSystems."/var/lib/docker/overlay2/ad2b1d61c68959eef040b50507cbf05dc12d52921b67717616518a898770e4cb/merged" =
+    { device = "overlay";
+      fsType = "overlay";
     };
 
   swapDevices = [ ];
@@ -25,7 +38,11 @@
   # still possible to use this option, but it's recommended to use it in conjunction
   # with explicit per-interface declarations with `networking.interfaces.<interface>.useDHCP`.
   networking.useDHCP = lib.mkDefault true;
-  # networking.interfaces.enp3s0.useDHCP = lib.mkDefault true;
+  # networking.interfaces.br-60c9f8a2d603.useDHCP = lib.mkDefault true;
+  # networking.interfaces.br-f9cc6c8ad18c.useDHCP = lib.mkDefault true;
+  # networking.interfaces.docker0.useDHCP = lib.mkDefault true;
+  # networking.interfaces.enp4s0.useDHCP = lib.mkDefault true;
+  # networking.interfaces.veth501eb85.useDHCP = lib.mkDefault true;
   # networking.interfaces.wlp5s0.useDHCP = lib.mkDefault true;
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";

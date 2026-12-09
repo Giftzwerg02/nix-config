@@ -84,12 +84,12 @@
     vim
     git
     libreoffice
+    firefox
     google-chrome
   ];
 
-  # Enable the OpenSSH daemon.
-  services.openssh.enable = true;
-  services.openssh.settings.PermitRootLogin = "yes";
+  # Disable the OpenSSH daemon.
+  services.openssh.enable = false;
 
   system.stateVersion = "25.05";
 }
