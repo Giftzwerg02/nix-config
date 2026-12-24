@@ -163,6 +163,10 @@
     raddbg
 
     jetbrains.idea
+
+    gimp
+    stepmania
+    itgmania
   ];
 
   documentation = {
