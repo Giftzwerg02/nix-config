@@ -14,7 +14,10 @@
       url = "github:nix-community/nixvim";
     };
 
-    stylix.url = "github:danth/stylix";
+    stylix = {
+      url = "github:danth/stylix";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
 
     nix-minecraft.url = "github:Infinidoge/nix-minecraft";
 
