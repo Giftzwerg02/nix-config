@@ -27,5 +27,9 @@
     targets.firefox = {
       profileNames = ["default"];
     };
+
+    targets.librewolf = {
+      profileNames = ["default"];
+    };
   };
 }
