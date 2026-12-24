@@ -3,7 +3,6 @@
   copyDesktopItems,
   fetchFromGitHub,
   freetype,
-  gccStdenv,
   lib,
   libGL,
   libllvm,
@@ -13,17 +12,10 @@
   libxrandr,
   makeDesktopItem,
   makeWrapper,
-  nix-update-script,
-  raddebugger,
   zenity,
 }:
 
-let
-  stdenv = clangStdenv;
-  compiler = stdenv.cc.cc.pname;
-in
-assert compiler == "gcc" || compiler == "clang";
-stdenv.mkDerivation (finalAttrs: {
+clangStdenv.mkDerivation (finalAttrs: {
   pname = "raddebugger";
   version = "0.9.30-alpha";
 
@@ -65,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildPhase = ''
     runHook preBuild
-    ./build.sh ${compiler} release raddbg raddbg_non_graphical raddbg_server radlink radbin
+    ./build.sh clang release raddbg raddbg_non_graphical raddbg_server radlink radbin
     runHook postBuild
   '';
 
@@ -115,14 +107,6 @@ stdenv.mkDerivation (finalAttrs: {
       startupWMClass = "RADDBG";
     })
   ];
-
-  passthru = {
-    tests = {
-      raddebugger-gcc = raddebugger.override { clangStdenv = gccStdenv; };
-    };
-
-    updateScript = nix-update-script { extraArgs = [ "--version=unstable" ]; };
-  };
 
   meta = {
     description = "Native, user-mode, multi-process, graphical debugger";
