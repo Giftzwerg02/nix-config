@@ -47,7 +47,7 @@
 
   # legacy stateVersion stuff
   programs.git.signing.format = null;
-  programs.firefox.configPath = "${config.xdg.configHome}/mozilla/firefox";
+  programs.librewolf.configPath = "${config.xdg.configHome}/librewolf/librewolf";
   programs.nushell.loadSessionVariables = true;
 
   # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
