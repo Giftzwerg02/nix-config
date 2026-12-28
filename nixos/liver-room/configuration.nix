@@ -14,9 +14,6 @@
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
-  # boot.loader.grub.enable = true;
-  # boot.loader.grub.device = "/dev/sda";
-  # boot.loader.grub.useOSProber = true;
 
   networking.hostName = "laptop";
   networking.networkmanager.enable = true;
@@ -94,10 +91,17 @@
     libreoffice
     firefox
     google-chrome
+    clamav
   ];
 
   # Disable the OpenSSH daemon.
   services.openssh.enable = false;
+
+  # ClamAV
+  services.clamav = {
+    daemon.enable = true;
+    updater.enable = true;
+  };
 
   system.stateVersion = "25.05";
 }
