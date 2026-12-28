@@ -97,10 +97,28 @@
   # Disable the OpenSSH daemon.
   services.openssh.enable = false;
 
+  hardware = {
+    graphics = {
+      enable = true;
+      enable32Bit = true;
+    };
+    
+    nvidia = {
+      modesetting.enable = true;
+        package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
+        open = false;
+      };
+  };
+
   # ClamAV
   services.clamav = {
     daemon.enable = true;
     updater.enable = true;
+  };
+
+  security = {
+    polkit.enable = true;
+    rtkit.enable = true;
   };
 
   system.stateVersion = "25.05";
