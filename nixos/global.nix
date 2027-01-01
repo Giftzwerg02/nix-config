@@ -119,17 +119,6 @@
     gvfs.enable = true;
     tumbler.enable = true;
     blueman.enable = true;
-    redshift = {
-      enable = true;
-      brightness = {
-        day = "1";
-        night = "1";
-      };
-      temperature = {
-        day = 3000;
-        night = 2000;
-      };
-    };
     playerctld.enable = true;
     pipewire = {
       enable = true;

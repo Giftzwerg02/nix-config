@@ -49,7 +49,7 @@ in {
 
         binds = {
           "Mod+Return".spawn =  "${lib.getExe pkgs.foot}";
-          "Mod+P".spawn = "${lib.getExe pkgs.fuzzel}";
+          "Mod".release.spawn = "${lib.getExe pkgs.fuzzel}";
           "Super+Alt+L".spawn = "${lib.getExe pkgs.swaylock}";
           "Mod+O" = {
             _props.repeat = false;
